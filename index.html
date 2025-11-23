@@ -19,17 +19,6 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] font-sans text-gray-700" dir="rtl">
-      {/* CSS עבור אנימציות מותאמות אישית */}
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.6s ease-out forwards;
-        }
-      `}</style>
-
       {/* Header */}
       <header className="bg-gradient-to-r from-teal-100 to-blue-50 p-8 text-center border-b border-teal-200 shadow-sm">
         <div className="max-w-4xl mx-auto">
@@ -198,7 +187,7 @@ const App = () => {
                     <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
                       <li>התחילו את השיעור באותה מסגרת קבועה.</li>
                       <li>שמרו על סדר פעולות יציב ככל האפשר.</li>
-                      <li>אם צפוי שינוי (מבחן, טיול, מורה מחליף) - הכינו לכך מראש והסבירו מה עומד לקרות.</li>
+                      <li>אם צפוי שינוי (מבחן, טיול, מורה מחליף) - הכינו לכך מראש והסבירו מה עומד לקרות. מומלץ להסביר גם את סיבת השינוי כדי למנוע חרדה.</li>
                       <li>במצבי שינוי, השאירו אלמנטים מוכרים שיעזרו לייצר רצף.</li>
                     </ul>
                   </div>
@@ -393,4 +382,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default App;
