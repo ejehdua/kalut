@@ -1,0 +1,385 @@
+import React, { useState } from 'react';
+import { BookOpen, Brain, HeartHandshake, Video, ExternalLink, User, CheckCircle, PlayCircle } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('intro');
+
+  const TabButton = ({ id, icon: Icon, label }) => (
+    <button
+      onClick={() => setActiveTab(id)}
+      className={`flex items-center justify-center gap-2 px-4 py-3 transition-all duration-300 rounded-t-lg font-medium text-sm md:text-base w-full md:w-auto
+      ${activeTab === id 
+        ? 'bg-white text-teal-700 border-t-4 border-teal-400 shadow-sm' 
+        : 'bg-teal-50 text-teal-600 hover:bg-teal-100'}`}
+    >
+      <Icon size={18} />
+      <span>{label}</span>
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#fdfbf7] font-sans text-gray-700" dir="rtl">
+      {/* Header */}
+      <header className="bg-gradient-to-r from-teal-100 to-blue-50 p-8 text-center border-b border-teal-200 shadow-sm">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl md:text-4xl font-bold text-teal-800 mb-2">
+            שיעור א-סינכרוני: הרצף האוטיסטי
+          </h1>
+          <h2 className="text-xl text-teal-700 font-semibold mb-1">
+            מפגש שני בהשתלמות: מתמודדים בקלות עם כל לקות
+          </h2>
+          <p className="text-lg text-gray-600">
+            <span className="font-bold">מרצה:</span> ניצן וייס
+          </p>
+        </div>
+      </header>
+
+      {/* Main Content Container */}
+      <main className="max-w-5xl mx-auto p-4 md:p-8">
+        
+        {/* Navigation Tabs */}
+        <nav className="flex flex-col md:flex-row gap-1 md:gap-2 mb-0 border-b border-gray-200">
+          <TabButton id="intro" icon={BookOpen} label="א. מבוא" />
+          <TabButton id="characteristics" icon={Brain} label="ב. מאפיינים מרכזיים" />
+          <TabButton id="principles" icon={HeartHandshake} label="ג. עקרונות לסיוע" />
+          <TabButton id="task" icon={Video} label="ד. משימת צפייה" />
+        </nav>
+
+        {/* Tab Content */}
+        <div className="bg-white p-6 md:p-10 rounded-b-xl rounded-tr-xl shadow-lg border border-gray-100 min-h-[500px]">
+          
+          {/* --- Tab A: Introduction --- */}
+          {activeTab === 'intro' && (
+            <div className="animate-fadeIn space-y-8">
+              <section>
+                <h3 className="text-2xl font-bold text-teal-800 mb-4 border-b-2 border-teal-100 pb-2 inline-block">
+                  מהו אוטיזם?
+                </h3>
+                <div className="prose max-w-none text-gray-700 leading-relaxed">
+                  <p className="mb-4">
+                    אוטיזם (ASD - Autism Spectrum Disorder) הוא לקות נוירו־התפתחותית, המתבטאת בקשיים מתמשכים בתקשורת חברתית ובהתנהגויות חזרתיות, יחד עם דפוסי עניין וחשיבה ייחודיים.
+                  </p>
+                  <div className="bg-orange-50 border-r-4 border-orange-300 p-4 rounded-l-lg mb-4">
+                    <p>
+                      הלקות אינה "מחלה" ואינה תוצר של הורות, טראומה או בחירה כמו שחשבו בעבר, אלא מבנה מוחי והתפתחותי שונה.
+                    </p>
+                  </div>
+                  <p className="mb-4">
+                    הטווח רחב מאוד: יש תלמידים עצמאיים ואקדמיים מצטיינים לצד תלמידים הזקוקים לתמיכה רחבה בכל תחומי החיים.
+                    בישראל יש תלמידים רבים המתמודדים עם ASD ומשולבים בכיתות רגילות - בעיקר תלמידים בתפקוד גבוה ובינוני - ולכן חשוב שאנחנו המורים נבין את מאפייני הלקות ומה יכול לסייע להם להצליח.
+                  </p>
+                </div>
+              </section>
+
+              <section className="bg-blue-50 p-6 rounded-xl">
+                <h3 className="text-xl font-bold text-blue-800 mb-4">
+                  הגדרה לפי ה-DSM-5
+                </h3>
+                <p className="mb-4 text-sm text-blue-700">
+                  ה־DSM-5 (המדריך האבחוני הרשמי של האגודה הפסיכיאטרית האמריקאית) מגדיר ASD על בסיס שני תחומים מרכזיים:
+                </p>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white p-5 rounded-lg shadow-sm">
+                    <h4 className="font-bold text-teal-700 mb-2">א. ליקויים בתקשורת ובאינטראקציה החברתית</h4>
+                    <p className="text-gray-600">
+                      כולל קושי בהדדיות חברתית, בקשר עין ובהבעות, בהבנת רמזים חברתיים, וביצירת ותחזוק יחסים.
+                    </p>
+                  </div>
+                  <div className="bg-white p-5 rounded-lg shadow-sm">
+                    <h4 className="font-bold text-teal-700 mb-2">ב. דפוסים מוגבלים וחזרתיים של התנהגות</h4>
+                    <p className="text-gray-600">
+                      כמו חזרתיות בתנועות, הצמדות לשגרה, תחומי עניין מצומצמים, או תגובת יתר/תת־רגישות לגירויים חושיים.
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm text-gray-600 italic">
+                  * התסמינים חייבים להתחיל בגיל צעיר, לגרום לפגיעה תפקודית, ולא להיות מוסברים טוב יותר על ידי לקות אחרת.
+                </p>
+              </section>
+            </div>
+          )}
+
+          {/* --- Tab B: Characteristics --- */}
+          {activeTab === 'characteristics' && (
+            <div className="animate-fadeIn space-y-6">
+              <h3 className="text-2xl font-bold text-teal-800 mb-2">מאפיינים מרכזיים של תלמידים על הרצף</h3>
+              <p className="text-gray-600 mb-6">
+                יש שונות גדולה בין תלמיד לתלמיד, אך לאורך השנים מחקרים מצביעים על מספר מאפיינים אופייניים:
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Card 1 */}
+                <div className="bg-rose-50 p-6 rounded-xl border border-rose-100">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="bg-rose-200 p-2 rounded-full text-rose-700"><Brain size={20}/></div>
+                    <h4 className="text-xl font-bold text-rose-800">תקשורת</h4>
+                  </div>
+                  <ul className="space-y-2 list-disc list-inside text-gray-700">
+                    <li>קושי בהבנה ובהפקה של שפה.</li>
+                    <li>הבנה מילולית מאוד - צורך בשפה ברורה ומדויקת.</li>
+                    <li>צורך בתיווך כדי להבין מצבים חברתיים, רמזים, הבעות וניואנסים.</li>
+                  </ul>
+                </div>
+
+                {/* Card 2 */}
+                <div className="bg-purple-50 p-6 rounded-xl border border-purple-100">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="bg-purple-200 p-2 rounded-full text-purple-700"><User size={20}/></div>
+                    <h4 className="text-xl font-bold text-purple-800">חברתיות</h4>
+                  </div>
+                  <ul className="space-y-2 list-disc list-inside text-gray-700">
+                    <li>קושי ביוזמה ובניהול אינטראקציה.</li>
+                    <li>קושי בקריאה של מצבים חברתיים.</li>
+                    <li>לעיתים רצון גדול לקשר, לצד קושי בביצועו.</li>
+                  </ul>
+                </div>
+
+                {/* Card 3 */}
+                <div className="bg-cyan-50 p-6 rounded-xl border border-cyan-100">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="bg-cyan-200 p-2 rounded-full text-cyan-700"><HeartHandshake size={20}/></div>
+                    <h4 className="text-xl font-bold text-cyan-800">וויסות חושי ורגשי</h4>
+                  </div>
+                  <ul className="space-y-2 list-disc list-inside text-gray-700">
+                    <li>תגובתיות-יתר או תת-תגובתיות לגירויים (קולות, אורות, מגע).</li>
+                    <li>רגישות לחרדה, שינויי שגרה והפתעות.</li>
+                    <li>שכיחות גבוהה של מצבי דחק, חרדה ודיכאון.</li>
+                  </ul>
+                </div>
+
+                {/* Card 4 */}
+                <div className="bg-amber-50 p-6 rounded-xl border border-amber-100">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="bg-amber-200 p-2 rounded-full text-amber-700"><BookOpen size={20}/></div>
+                    <h4 className="text-xl font-bold text-amber-800">למידה</h4>
+                  </div>
+                  <ul className="space-y-2 list-disc list-inside text-gray-700">
+                    <li>למידה טובה יותר כשההוראה היא: מדויקת, חזותית, מובנית, מבוססת על רוטינה.</li>
+                    <li>קושי בהכללה - מה שלומדים בסיטואציה אחת לא תמיד עובר לסיטואציה אחרת.</li>
+                    <li>צורך בחזרות, תרגול עקבי ובניית הבנה שלבים-שלבים.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* --- Tab C: Principles --- */}
+          {activeTab === 'principles' && (
+            <div className="animate-fadeIn space-y-10">
+              <div>
+                <h3 className="text-2xl font-bold text-teal-800 mb-6">טיפים למורים לעבודה יעילה עם תלמידים על הרצף</h3>
+                
+                <div className="space-y-6">
+                  <div className="bg-white border-r-4 border-teal-400 p-4 shadow-sm rounded-l-lg">
+                    <h4 className="text-lg font-bold text-teal-700 mb-2">1. השתמשו בתמיכה חזותית</h4>
+                    <p className="text-gray-700 mb-2">תלמידים רבים על הרצף מבינים טוב יותר כשיש משהו לראות ולא רק לשמוע. כל תמיכה חזותית מפשטת את ההוראות ומבהירה מה מצופה.</p>
+                    <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
+                      <li>הציגו תמונות או איקונים שמייצגים פעילויות: קריאה, כתיבה, מבחן, הפסקה.</li>
+                      <li>השתמשו בלוח יום ברור עם סדר הפעולות של השיעור.</li>
+                      <li>הציגו שלבי משימה בצורה חזותית: רשימה, טבלה או שלבים ממוספרים.</li>
+                    </ul>
+                    <span className="block mt-2 text-teal-600 font-medium text-sm bg-teal-50 w-fit px-2 py-1 rounded">טיפ: התמיכה הזו מועילה לכולם, לא רק לתלמיד עם ASD.</span>
+                  </div>
+
+                  <div className="bg-white border-r-4 border-blue-400 p-4 shadow-sm rounded-l-lg">
+                    <h4 className="text-lg font-bold text-blue-700 mb-2">2. שמרו על שגרה והכינו לשינויים</h4>
+                    <p className="text-gray-700 mb-2">שגרה קבועה ויציבה מייצרת ביטחון ומפחיתה חרדה.</p>
+                    <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
+                      <li>התחילו את השיעור באותה מסגרת קבועה.</li>
+                      <li>שמרו על סדר פעולות יציב ככל האפשר.</li>
+                      <li>אם צפוי שינוי (מבחן, טיול, מורה מחליף) - הכינו לכך מראש והסבירו מה עומד לקרות.</li>
+                      <li>במצבי שינוי, השאירו אלמנטים מוכרים שיעזרו לייצר רצף.</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white border-r-4 border-purple-400 p-4 shadow-sm rounded-l-lg">
+                    <h4 className="text-lg font-bold text-purple-700 mb-2">3. השתמשו בחיזוקים</h4>
+                    <p className="text-gray-700 mb-2">חיזוק חיובי נותן לתלמידים תחושת הצלחה ומעודד להשתתף.</p>
+                    <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
+                      <li>תנו מחמאה ספציפית וברורה ("אהבתי שהתמדת עד הסוף").</li>
+                      <li>השתמשו בחיזוקים קטנים שמתאימים למדיניות בית הספר.</li>
+                      <li>שלבו "זמן איכות" קצר - בחירת תפקיד, שיחה קצרה, ספר אהוב.</li>
+                    </ul>
+                    <span className="block mt-2 font-bold text-purple-600 text-sm">זכרו: חיזוק אינו שוחד - הוא כלי לתמיכה, ביטחון והתנהגות רצויה.</span>
+                  </div>
+
+                  <div className="bg-white border-r-4 border-amber-400 p-4 shadow-sm rounded-l-lg">
+                    <h4 className="text-lg font-bold text-amber-700 mb-2">4. התאימו את הישיבה בכיתה</h4>
+                    <p className="text-gray-700 mb-2">מיקום נכון יכול להקל משמעותית על השתלבות ולמידה.</p>
+                    <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
+                      <li>מושיבים קרוב למורה - מאפשר קשר עין והכוונה.</li>
+                      <li>מושיבים ליד תלמיד רגוע ומודל לחיקוי.</li>
+                      <li>מרחיקים ממקורות רעש או גירוי חזותי מוגזם.</li>
+                      <li>בודקים לאורך השנה מה עובד - הסידור אינו קבוע לנצח.</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white border-r-4 border-rose-400 p-4 shadow-sm rounded-l-lg">
+                    <h4 className="text-lg font-bold text-rose-700 mb-2">5. השתמשו בלמידת עמיתים / "חבר תומך"</h4>
+                    <p className="text-gray-700 mb-2">תלמיד תומך יכול להיות עוגן חברתי ולימודי.</p>
+                    <ul className="list-disc list-inside text-gray-600 text-sm space-y-1 mr-4">
+                      <li>בחרו תלמיד מתאים למשימות מסוימות: מעבר לחצר, עבודה בזוגות, משימה קבוצתית.</li>
+                      <li>החבר מסייע בהבנת הוראות, נותן דוגמה חברתית ולעיתים פשוט מספק נוכחות מרגיעה.</li>
+                      <li>חשוב לשמור על איזון - לבחור מצבים הגיוניים שלא מעמיסים על החבר.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                  <CheckCircle className="text-green-500" size={24}/>
+                  טיפים להוראה שמקדמת למידה אפקטיבית
+                </h3>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h5 className="font-bold text-teal-700">לפשט משימות ולפרק לשלבים</h5>
+                    <ul className="list-disc list-inside text-gray-600 text-sm mt-1">
+                      <li>חלקו משימות מורכבות לסדרה של צעדים פשוטים וברורים.</li>
+                      <li>כתבו את השלבים על הלוח.</li>
+                      <li>השתמשו בטבלאות או צבעים כדי להדגיש מה חשוב.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-teal-700">הוראה ישירה ודוגמאות</h5>
+                    <ul className="list-disc list-inside text-gray-600 text-sm mt-1">
+                      <li>הדגימו כיצד מתחילים משימה לפני שאתם נותנים לתלמידים לעבוד.</li>
+                      <li>חשבו בקול רם ("כאן אני בודק קודם את השורה הראשונה…").</li>
+                      <li>תנו תרגול מודרך ואז עבודה עצמאית קצרה.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-teal-700">תמיכה חזותית רציפה</h5>
+                    <ul className="list-disc list-inside text-gray-600 text-sm mt-1">
+                      <li>תרשימי זרימה.</li>
+                      <li>קווים תחתונים.</li>
+                      <li>רשימות בדיקה וטבלאות.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-teal-700">חזרתיות במגוון דרכים</h5>
+                    <ul className="list-disc list-inside text-gray-600 text-sm mt-1">
+                      <li>אותו רעיון באמצעות טקסט, תרגיל, משחק או שיחה.</li>
+                      <li>הקדמה קצרה שמזכירה מה למדנו בשיעור הקודם.</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="mt-6 pt-4 border-t border-gray-200">
+                  <h5 className="font-bold text-purple-700 mb-2">פיתוח מיומנויות חברתיות בתוך הכיתה</h5>
+                  <ul className="list-disc list-inside text-gray-600 text-sm space-y-1">
+                    <li>ניהול שיחות כיתה על רגשות, חברות, כעס ופיוס מאפשר לתלמידים להבין מצבים חברתיים.</li>
+                    <li>עבודה בקבוצות קטנות כדי לתרגל תורות, הקשבה ושיח מכבד.</li>
+                    <li>תרגול באמצעות משחקי תפקידים ("מה עושים כשמישהו מפריע?", "איך מצטרפים למשחק?").</li>
+                    <li>השתמשו ב"סיפורים חברתיים" - סיטואציות קצרות שמדגימות מה עושים במצב מסוים.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* --- Tab D: Task --- */}
+          {activeTab === 'task' && (
+            <div className="animate-fadeIn space-y-8">
+              <div className="bg-indigo-50 p-6 rounded-xl border border-indigo-100 text-center">
+                <h3 className="text-2xl font-bold text-indigo-900 mb-2">משימה: צפייה - "ראיון מיוחד"</h3>
+                <p className="text-gray-700 mb-4">
+                  בחרו פרק אחד מהסדרה "ראיון מיוחד" וצפו בו. במהלך הצפייה שימו לב לאופן שבו הדמויות מתקשרות זו עם זו, והשתדלו להתבונן גם בתחושות שעולות בכם.
+                </p>
+                <a 
+                  href="https://www.mako.co.il/mako-vod-keshet/special_interview" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-full font-bold hover:bg-indigo-700 transition shadow-md"
+                >
+                  <PlayCircle size={20} />
+                  מעבר לאתר הסדרה (Mako)
+                </a>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="text-xl font-bold text-teal-800 mb-4 border-b border-teal-100 pb-2">הנחיות לצפייה</h4>
+                  <p className="text-sm text-gray-500 mb-3">שימו לב במיוחד ל־4 נושאים:</p>
+                  <div className="space-y-4">
+                    <div className="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                      <strong className="text-teal-700 block">1. התנהגות המראיינים</strong>
+                      <span className="text-gray-600 text-sm">כיצד הם שואלים שאלות? איך הם מקשיבים וממתינים לתורם? אילו ביטויי גוף, הבעות או תגובות אתם מבחינים?</span>
+                    </div>
+                    <div className="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                      <strong className="text-teal-700 block">2. תגובות של הסביבה</strong>
+                      <span className="text-gray-600 text-sm">איך הצוות שמסביב מגיב לשאלות שלהם? איך המפורסם (המרואיין) מגיב? אילו רגעים מבחינתכם בלטו במיוחד?</span>
+                    </div>
+                    <div className="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                      <strong className="text-teal-700 block">3. רגשות שלכם בזמן הצפייה</strong>
+                      <span className="text-gray-600 text-sm">מה עורר בכם חיוך? מתי הרגשתם מבוכה, רגישות, חמלה או גאווה? איך השאלות שנשאלות משפיעות עליכם כצופים?</span>
+                    </div>
+                    <div className="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                      <strong className="text-teal-700 block">4. דוגמות למאפייני אוטיזם</strong>
+                      <span className="text-gray-600 text-sm">נסו לזהות מאפיינים לימודיים שנדבר עליהם בכיתה: לדוגמה - תקשורת מילולית/לא מילולית, קושי בהבנת רמזים חברתיים, צורך בוודאות, הומור ייחודי, תבניות חשיבה, רגישות חושית ועוד.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xl font-bold text-teal-800 mb-4 border-b border-teal-100 pb-2">שאלות לאחר הצפייה</h4>
+                  <ul className="space-y-3 text-gray-700 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <li className="flex gap-2">
+                      <span className="font-bold text-teal-500">•</span>
+                      מה הפתיע או נגע בכם במיוחד בפרק?
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="font-bold text-teal-500">•</span>
+                      <div>
+                        אילו שלושה מאפייני אוטיזם זיהיתם אצל המראיינים?
+                        <br/><span className="text-sm text-gray-500">ציינו כל מאפיין והביאו דוגמה מהפרק.</span>
+                      </div>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="font-bold text-teal-500">•</span>
+                      אילו אמצעי תקשורת-טכניים או רגשיים-עזרו למראיינים במהלך הפרק?
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="font-bold text-teal-500">•</span>
+                      מה עשה המרואיין (המפורסם) כדי לאפשר תקשורת נעימה, סבלנית ומכילה?
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="font-bold text-teal-500">•</span>
+                      כיצד הצפייה בפרק חידדה או שינתה את ההבנה שלכם על תלמידים עם אוטיזם?
+                    </li>
+                  </ul>
+
+                  <div className="mt-8 bg-pink-50 p-6 rounded-xl border border-pink-100 text-center">
+                    <h5 className="text-lg font-bold text-pink-800 mb-2">הגשת המשימה בפאדלט</h5>
+                    <ol className="text-right text-gray-700 text-sm mb-4 space-y-1 pr-4 list-decimal">
+                      <li>היכנסו לפאדלט בקישור למטה.</li>
+                      <li>לחצו על סימן + בתחתית הפאדלט.</li>
+                      <li>כתבו את התשובות שלכם.</li>
+                      <li>מוזמנים להגיב גם לתשובות של אחרים.</li>
+                    </ol>
+                    <a 
+                      href="https://padlet.com/mopamit24/padlet-u2hqvdanw9q5vsaj" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-pink-500 text-white px-6 py-2 rounded-lg font-bold hover:bg-pink-600 transition w-full justify-center"
+                    >
+                      <ExternalLink size={18} />
+                      מעבר לפאדלט להגשה
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </main>
+      
+      {/* Footer */}
+      <footer className="text-center text-gray-400 text-sm py-6 mt-8">
+        <p>ניצן וייס | מתמודדים בקלות עם כל לקות</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
